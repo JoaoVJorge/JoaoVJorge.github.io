@@ -6,48 +6,118 @@
 <title>Moonstone — apps made with care</title>
 <meta name="description" content="Moonstone is the maker of Timing, a focus timer and study planner.">
 <link rel="icon" href="assets/moonstone.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/style.css">
-<script src="assets/lang.js"></script>
+<link rel="stylesheet" href="assets/moon.css">
+<link rel="stylesheet" href="assets/topbar.css">
+<script src="assets/theme.js"></script>
+<script src="assets/i18n.js"></script>
+<script src="assets/moon.js"></script>
 </head>
 <body>
-<header class="wrap top">
-  <a class="brand" href="index.html"><img src="assets/moonstone.svg" alt="">Moonstone</a>
-  <nav>
-    <a href="timing/index.html">Timing</a>
-    <a href="joao/index.html"><span lang-only="en">About</span><span lang-only="pt" lang="pt-BR">Sobre</span></a>
-  </nav>
-  <div class="langs">
-    <button type="button" data-set-lang="en">EN</button>
-    <button type="button" data-set-lang="pt">PT</button>
+<div class="sky" aria-hidden="true"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i><canvas></canvas></div>
+<div class="progress" aria-hidden="true"></div>
+<header class="top" dir="ltr">
+  <div class="top-inner">
+    <a class="brand" href="index.html"><img src="assets/moonstone.svg" alt=""><span>Moonstone</span></a>
+    <nav>
+      <a href="timing/index.html">Timing</a>
+      <a href="joao/index.html"><span lang-only="en">About</span><span lang-only="pt" lang="pt-BR">Sobre</span><span lang-only="es" lang="es">Perfil</span><span lang-only="ar" lang="ar">نبذة</span></a>
+    </nav>
+    <button type="button" class="theme" data-toggle-theme>
+      <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      <span class="sr" lang-only="en">Switch between light and dark theme</span><span class="sr" lang-only="pt" lang="pt-BR">Alternar entre tema claro e escuro</span><span class="sr" lang-only="es" lang="es">Cambiar entre tema claro y oscuro</span><span class="sr" lang-only="ar" lang="ar">التبديل بين المظهر الفاتح والداكن</span>
+    </button>
+    <div class="langs">
+      <button type="button" class="lang-current" aria-expanded="false" aria-controls="lang-menu" aria-label="Language">
+        <img src="assets/flag-en.svg" alt="" width="21" height="14">
+        <svg viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1.5 5 5 5-5"/></svg>
+      </button>
+      <div class="lang-menu" id="lang-menu" hidden>
+        <button type="button" data-set-lang="en"><img src="assets/flag-en.svg" alt="" width="21" height="14">English</button>
+        <button type="button" data-set-lang="es"><img src="assets/flag-es.svg" alt="" width="21" height="14">Español</button>
+        <button type="button" data-set-lang="pt"><img src="assets/flag-pt.svg" alt="" width="21" height="14">Português</button>
+        <button type="button" data-set-lang="ar"><img src="assets/flag-ar.svg" alt="" width="21" height="14">العربية</button>
+      </div>
+    </div>
   </div>
 </header>
 <main>
-
-<div class="wrap hero">
-  <h1 lang-only="en">Small apps that make time count.</h1><h1 lang-only="pt" lang="pt-BR">Apps simples para o seu tempo render.</h1>
-  <p class="lead" lang-only="en">Moonstone is an independent app studio. Our product is Timing.</p><p class="lead" lang-only="pt" lang="pt-BR">A Moonstone é um estúdio independente de apps. Nosso produto é o Timing.</p>
-</div>
-<section class="wrap block">
-  <div class="card product">
-    <div>
-      <p class="tag"><span lang-only="en">Our product</span><span lang-only="pt" lang="pt-BR">Nosso produto</span></p>
-      <div class="app-name"><img src="assets/timing-icon.png" alt="" width="56" height="56"><h2>Timing</h2></div>
-      <p class="lead" lang-only="en">A focus timer and study planner. Plan what matters, record the time you spend on it and see how consistent you have been.</p><p class="lead" lang-only="pt" lang="pt-BR">Um app de foco e organização de estudos. Você planeja o que importa, registra o tempo dedicado e acompanha a sua constância.</p>
-      <div class="actions">
-        <a class="button primary" href="timing/index.html"><span lang-only="en">Meet Timing</span><span lang-only="pt" lang="pt-BR">Conhecer o Timing</span></a>
-        <a class="button" href="https://play.google.com/store/apps/details?id=com.moonstone.timing">Google Play</a>
-      </div>
+<section class="studio wrap">
+  <div class="studio-text">
+    <p class="eyebrow glass" data-reveal><i></i><span lang-only="en">Independent app studio</span><span lang-only="pt" lang="pt-BR">Estúdio independente de apps</span><span lang-only="es" lang="es">Estudio independiente de apps</span><span lang-only="ar" lang="ar">استوديو تطبيقات مستقل</span></p>
+    <h1 class="mega" data-split><span lang-only="en">Small apps that make time count.</span><span lang-only="pt" lang="pt-BR">Apps simples para o seu tempo render.</span><span lang-only="es" lang="es">Apps sencillas para aprovechar tu tiempo.</span><span lang-only="ar" lang="ar">تطبيقات بسيطة تمنح وقتك قيمة.</span></h1>
+    <p class="lead" data-reveal style="--d:3"><span lang-only="en">Moonstone is an independent app studio. Our product is Timing, a focus timer and study planner.</span><span lang-only="pt" lang="pt-BR">A Moonstone é um estúdio independente de apps. Nosso produto é o Timing, um app de foco e organização de estudos.</span><span lang-only="es" lang="es">Moonstone es un estudio independiente de apps. Nuestro producto es Timing, una app de enfoque y planificación de estudios.</span><span lang-only="ar" lang="ar">Moonstone استوديو تطبيقات مستقل. منتجنا هو Timing، تطبيق للتركيز وتنظيم الدراسة.</span></p>
+    <div class="actions" data-reveal style="--d:4">
+      <a class="button primary" href="timing/index.html"><span lang-only="en">Meet Timing</span><span lang-only="pt" lang="pt-BR">Conhecer o Timing</span><span lang-only="es" lang="es">Conocer Timing</span><span lang-only="ar" lang="ar">تعرّف على Timing</span><span class="arrow" aria-hidden="true">→</span></a>
+      <a class="button" href="joao/index.html"><span lang-only="en">Who makes it</span><span lang-only="pt" lang="pt-BR">Quem faz</span><span lang-only="es" lang="es">Quién lo hace</span><span lang-only="ar" lang="ar">من يصنعه</span></a>
     </div>
-    <div><img class="shot" lang-only="en" src="assets/shot-en-1.jpg" alt="Timing home screen" width="640" height="960"><img class="shot" lang-only="pt" src="assets/shot-pt-1.jpg" alt="Tela inicial do Timing" width="640" height="960"></div>
+  </div>
+  <div class="stone-wrap" data-reveal style="--d:2" aria-hidden="true">
+    <i class="ring"></i><i class="ring r2"></i>
+    <div class="stone"></div>
   </div>
 </section>
 
+<section class="statement wrap">
+  <p><span lang-only="en">A moonstone changes its glow as the light moves. We like apps that are like that: calm, simple and there when you need them.</span><span lang-only="pt" lang="pt-BR">A pedra da lua muda de brilho conforme a luz. Gostamos de apps assim: calmos, simples e presentes quando você precisa.</span><span lang-only="es" lang="es">La piedra lunar cambia de brillo cuando cambia la luz. Nos gustan las apps así: tranquilas, sencillas y presentes cuando las necesitas.</span><span lang-only="ar" lang="ar">يتغير بريق حجر القمر مع حركة الضوء. ونحب التطبيقات التي تشبهه: هادئة وبسيطة وحاضرة حين تحتاج إليها.</span></p>
+</section>
+
+<section class="section wrap">
+  <header class="center"><h2 class="big" data-split><span lang-only="en">How an app is born here</span><span lang-only="pt" lang="pt-BR">Como um app nasce aqui</span><span lang-only="es" lang="es">Cómo nace una app aquí</span><span lang-only="ar" lang="ar">كيف يولد التطبيق هنا</span></h2></header>
+  <ol class="phases">
+      <li class="phase glass glow" data-reveal style="--d:0">
+        <svg viewBox="0 0 100 100" aria-hidden="true"><circle class="dark" cx="50" cy="50" r="40"/><path class="lit" d="M50 10A40 40 0 0 1 50 90A22 40 0 0 0 50 10Z"/></svg>
+        <h3 lang-only="en">Idea</h3><h3 lang-only="pt" lang="pt-BR">Ideia</h3><h3 lang-only="es" lang="es">Idea</h3><h3 lang-only="ar" lang="ar">الفكرة</h3>
+        <p lang-only="en">It starts with a real problem from everyday life.</p><p lang-only="pt" lang="pt-BR">Começa em um problema real do dia a dia.</p><p lang-only="es" lang="es">Empieza con un problema real del día a día.</p><p lang-only="ar" lang="ar">تبدأ من مشكلة حقيقية في الحياة اليومية.</p>
+      </li>
+      <li class="phase glass glow" data-reveal style="--d:1">
+        <svg viewBox="0 0 100 100" aria-hidden="true"><circle class="dark" cx="50" cy="50" r="40"/><path class="lit" d="M50 10A40 40 0 0 1 50 90Z"/></svg>
+        <h3 lang-only="en">Design</h3><h3 lang-only="pt" lang="pt-BR">Desenho</h3><h3 lang-only="es" lang="es">Diseño</h3><h3 lang-only="ar" lang="ar">التصميم</h3>
+        <p lang-only="en">Only what is needed stays on the screen.</p><p lang-only="pt" lang="pt-BR">Na tela, só fica o necessário.</p><p lang-only="es" lang="es">En la pantalla solo queda lo necesario.</p><p lang-only="ar" lang="ar">لا يبقى على الشاشة إلا الضروري.</p>
+      </li>
+      <li class="phase glass glow" data-reveal style="--d:2">
+        <svg viewBox="0 0 100 100" aria-hidden="true"><circle class="dark" cx="50" cy="50" r="40"/><path class="lit" d="M50 10A40 40 0 0 1 50 90A22 40 0 0 1 50 10Z"/></svg>
+        <h3 lang-only="en">Build</h3><h3 lang-only="pt" lang="pt-BR">Construção</h3><h3 lang-only="es" lang="es">Desarrollo</h3><h3 lang-only="ar" lang="ar">البناء</h3>
+        <p lang-only="en">Built with Flutter, with care for the details.</p><p lang-only="pt" lang="pt-BR">Feito com Flutter, com atenção aos detalhes.</p><p lang-only="es" lang="es">Hecho con Flutter, cuidando los detalles.</p><p lang-only="ar" lang="ar">يُبنى باستخدام Flutter مع العناية بالتفاصيل.</p>
+      </li>
+      <li class="phase glass glow" data-reveal style="--d:3">
+        <svg viewBox="0 0 100 100" aria-hidden="true"><circle class="dark" cx="50" cy="50" r="40"/><circle class="lit" cx="50" cy="50" r="40"/></svg>
+        <h3 lang-only="en">Care</h3><h3 lang-only="pt" lang="pt-BR">Cuidado</h3><h3 lang-only="es" lang="es">Cuidado</h3><h3 lang-only="ar" lang="ar">العناية</h3>
+        <p lang-only="en">After launch, it keeps getting better.</p><p lang-only="pt" lang="pt-BR">Depois de publicado, continua melhorando.</p><p lang-only="es" lang="es">Después de publicada, sigue mejorando.</p><p lang-only="ar" lang="ar">وبعد الإطلاق يستمر في التحسّن.</p>
+      </li>
+  </ol>
+</section>
+
+<section class="section wrap">
+  <div class="teaser glass glow" data-reveal>
+    <div>
+      <p class="tag"><span lang-only="en">Our product</span><span lang-only="pt" lang="pt-BR">Nosso produto</span><span lang-only="es" lang="es">Nuestro producto</span><span lang-only="ar" lang="ar">منتجنا</span></p>
+      <div class="app-title"><img src="assets/timing-icon.png" alt="" width="84" height="84"><h2 class="big">Timing</h2></div>
+      <p class="lead"><span lang-only="en">Plan what matters, record the time you spend on it and see how consistent you have been.</span><span lang-only="pt" lang="pt-BR">Planeje o que importa, registre o tempo dedicado e acompanhe a sua constância.</span><span lang-only="es" lang="es">Planifica lo que importa, registra el tiempo que le dedicas y mira qué tan constante has sido.</span><span lang-only="ar" lang="ar">خطّط لما يهمك، وسجّل الوقت الذي تقضيه فيه، وتابع مدى التزامك.</span></p>
+      <div class="actions">
+        <a class="button primary" href="timing/index.html"><span lang-only="en">See everything</span><span lang-only="pt" lang="pt-BR">Ver tudo</span><span lang-only="es" lang="es">Ver todo</span><span lang-only="ar" lang="ar">شاهد كل شيء</span><span class="arrow" aria-hidden="true">→</span></a>
+        <a class="button" href="https://play.google.com/store/apps/details?id=com.moonstone.timing">Google Play</a>
+      </div>
+    </div>
+    <div class="teaser-shot" data-tilt><img lang-only="en" lang="en" loading="lazy" src="assets/shot-en-1.jpg" alt="Timing home screen" width="640" height="960"><img lang-only="pt" lang="pt-BR" loading="lazy" src="assets/shot-pt-1.jpg" alt="Tela inicial do Timing" width="640" height="960"><img lang-only="es" lang="es" loading="lazy" src="assets/shot-es-1.jpg" alt="Pantalla de inicio de Timing" width="640" height="960"><img lang-only="ar" lang="ar" loading="lazy" src="assets/shot-ar-1.jpg" alt="الشاشة الرئيسية في Timing" width="640" height="960"></div>
+  </div>
+</section>
+
+<section class="wrap contact" data-reveal>
+  <h2 class="big" data-split><span lang-only="en">Have an idea or feedback?</span><span lang-only="pt" lang="pt-BR">Tem uma ideia ou um retorno?</span><span lang-only="es" lang="es">¿Tienes una idea o un comentario?</span><span lang-only="ar" lang="ar">هل لديك فكرة أو ملاحظة؟</span></h2>
+  <div class="actions">
+    <a class="button primary" href="mailto:joaovictorjorgealmeidabenevide@gmail.com"><span lang-only="en">Get in touch</span><span lang-only="pt" lang="pt-BR">Falar comigo</span><span lang-only="es" lang="es">Contactar</span><span lang-only="ar" lang="ar">تواصل معي</span><span class="arrow" aria-hidden="true">→</span></a>
+  </div>
+</section>
 </main>
-<footer class="wrap">
-  <span>Moonstone · <a href="mailto:joaovictorjorgealmeidabenevide@gmail.com">joaovictorjorgealmeidabenevide@gmail.com</a></span>
-  <a href="timing-legal/privacy-policy.html"><span lang-only="en">Privacy Policy</span><span lang-only="pt" lang="pt-BR">Política de Privacidade</span></a>
-  <a href="timing-legal/terms-of-service.html"><span lang-only="en">Terms of Service</span><span lang-only="pt" lang="pt-BR">Termos de Serviço</span></a>
-  <a href="timing-legal/delete-account.html"><span lang-only="en">Delete account</span><span lang-only="pt" lang="pt-BR">Excluir conta</span></a>
+<div class="wordmark" aria-hidden="true">moonstone</div>
+<footer>
+  <div class="wrap">
+    <span class="who">Moonstone · <a href="mailto:joaovictorjorgealmeidabenevide@gmail.com">joaovictorjorgealmeidabenevide@gmail.com</a></span>
+    <a href="timing-legal/privacy-policy.html"><span lang-only="en">Privacy Policy</span><span lang-only="pt" lang="pt-BR">Política de Privacidade</span><span lang-only="es" lang="es">Política de Privacidad</span><span lang-only="ar" lang="ar">سياسة الخصوصية</span></a>
+    <a href="timing-legal/terms-of-service.html"><span lang-only="en">Terms of Service</span><span lang-only="pt" lang="pt-BR">Termos de Serviço</span><span lang-only="es" lang="es">Términos del Servicio</span><span lang-only="ar" lang="ar">شروط الخدمة</span></a>
+    <a href="timing-legal/delete-account.html"><span lang-only="en">Delete account</span><span lang-only="pt" lang="pt-BR">Excluir conta</span><span lang-only="es" lang="es">Eliminar cuenta</span><span lang-only="ar" lang="ar">حذف الحساب</span></a>
+  </div>
 </footer>
 </body>
 </html>

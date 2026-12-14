@@ -6,52 +6,108 @@
 <title>João Victor Jorge — Moonstone</title>
 <meta name="description" content="Profile and portfolio of João Victor Jorge, the developer behind Moonstone and Timing.">
 <link rel="icon" href="../assets/moonstone.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/style.css">
-<script src="../assets/lang.js"></script>
+<link rel="stylesheet" href="../assets/moon.css">
+<link rel="stylesheet" href="../assets/topbar.css">
+<script src="../assets/theme.js"></script>
+<script src="../assets/i18n.js"></script>
+<script src="../assets/moon.js"></script>
 </head>
 <body>
-<header class="wrap top">
-  <a class="brand" href="../index.html"><img src="../assets/moonstone.svg" alt="">Moonstone</a>
-  <nav>
-    <a href="../timing/index.html">Timing</a>
-    <a href="../joao/index.html" aria-current="page"><span lang-only="en">About</span><span lang-only="pt" lang="pt-BR">Sobre</span></a>
-  </nav>
-  <div class="langs">
-    <button type="button" data-set-lang="en">EN</button>
-    <button type="button" data-set-lang="pt">PT</button>
+<div class="sky" aria-hidden="true"><i class="blob b1"></i><i class="blob b2"></i><i class="blob b3"></i><canvas></canvas></div>
+<div class="progress" aria-hidden="true"></div>
+<header class="top" dir="ltr">
+  <div class="top-inner">
+    <a class="brand" href="../index.html"><img src="../assets/moonstone.svg" alt=""><span>Moonstone</span></a>
+    <nav>
+      <a href="../timing/index.html">Timing</a>
+      <a href="../joao/index.html" aria-current="page"><span lang-only="en">About</span><span lang-only="pt" lang="pt-BR">Sobre</span><span lang-only="es" lang="es">Perfil</span><span lang-only="ar" lang="ar">نبذة</span></a>
+    </nav>
+    <button type="button" class="theme" data-toggle-theme>
+      <svg class="sun-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+      <svg class="moon-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>
+      <span class="sr" lang-only="en">Switch between light and dark theme</span><span class="sr" lang-only="pt" lang="pt-BR">Alternar entre tema claro e escuro</span><span class="sr" lang-only="es" lang="es">Cambiar entre tema claro y oscuro</span><span class="sr" lang-only="ar" lang="ar">التبديل بين المظهر الفاتح والداكن</span>
+    </button>
+    <div class="langs">
+      <button type="button" class="lang-current" aria-expanded="false" aria-controls="lang-menu" aria-label="Language">
+        <img src="../assets/flag-en.svg" alt="" width="21" height="14">
+        <svg viewBox="0 0 12 8" aria-hidden="true"><path d="m1 1.5 5 5 5-5"/></svg>
+      </button>
+      <div class="lang-menu" id="lang-menu" hidden>
+        <button type="button" data-set-lang="en"><img src="../assets/flag-en.svg" alt="" width="21" height="14">English</button>
+        <button type="button" data-set-lang="es"><img src="../assets/flag-es.svg" alt="" width="21" height="14">Español</button>
+        <button type="button" data-set-lang="pt"><img src="../assets/flag-pt.svg" alt="" width="21" height="14">Português</button>
+        <button type="button" data-set-lang="ar"><img src="../assets/flag-ar.svg" alt="" width="21" height="14">العربية</button>
+      </div>
+    </div>
   </div>
 </header>
 <main>
 
-<div class="wrap hero">
-  <h1>João Victor Jorge</h1>
-  <p class="lead" lang-only="en">I build apps with Flutter. I am based in Fortaleza, Brazil, and I am the developer behind Moonstone.</p><p class="lead" lang-only="pt" lang="pt-BR">Desenvolvo apps com Flutter. Moro em Fortaleza e sou a pessoa por trás da Moonstone.</p>
-  <div class="actions">
-    <a class="button primary" href="https://github.com/JoaoVJorge">GitHub</a>
-    <a class="button" href="mailto:joaovictorjorgealmeidabenevide@gmail.com"><span lang-only="en">Get in touch</span><span lang-only="pt" lang="pt-BR">Falar comigo</span></a>
-  </div>
-</div>
-<section class="wrap block">
-  <h2 lang-only="en">Portfolio</h2><h2 lang-only="pt" lang="pt-BR">Portfólio</h2>
-  <div class="grid">
-    <div class="card"><p class="tag">Flutter · Supabase</p><h3><a href="../timing/index.html">Timing</a></h3><p lang-only="en">Focus timer and study planner, with groups, progress charts and Google Calendar sync.</p><p lang-only="pt" lang="pt-BR">App de foco e estudos, com grupos, gráficos de progresso e sincronização com o Google Agenda.</p></div>
-    <div class="card"><p class="tag">Flutter</p><h3><a href="https://github.com/JoaoVJorge/noted">noted</a></h3><p lang-only="en">A note app I wrote so I could read my Bible.</p><p lang-only="pt" lang="pt-BR">Um app de notas que fiz para poder ler a minha Bíblia.</p></div>
+<section class="hero wrap">
+  <div class="avatar" data-reveal><img src="../assets/joao.jpg" alt="João Victor Jorge" width="480" height="480"></div>
+  <h1 class="mega" data-split><span>João Victor Jorge</span></h1>
+  <p class="lead" data-reveal style="--d:3"><span lang-only="en">I build apps with Flutter. I am based in Fortaleza, Brazil, and I am the developer behind Moonstone.</span><span lang-only="pt" lang="pt-BR">Desenvolvo apps com Flutter. Moro em Fortaleza e sou a pessoa por trás da Moonstone.</span><span lang-only="es" lang="es">Desarrollo apps con Flutter. Vivo en Fortaleza, Brasil, y soy quien está detrás de Moonstone.</span><span lang-only="ar" lang="ar">أطوّر تطبيقات باستخدام Flutter. أقيم في فورتاليزا بالبرازيل، وأنا من يقف خلف Moonstone.</span></p>
+  <div class="actions" data-reveal style="--d:4">
+    <a class="button primary" href="https://github.com/JoaoVJorge">GitHub<span class="arrow" aria-hidden="true">→</span></a>
+    <a class="button" href="mailto:joaovictorjorgealmeidabenevide@gmail.com"><span lang-only="en">Get in touch</span><span lang-only="pt" lang="pt-BR">Falar comigo</span><span lang-only="es" lang="es">Contactar</span><span lang-only="ar" lang="ar">تواصل معي</span></a>
   </div>
 </section>
-<section class="wrap block">
-  <h2 lang-only="en">About me</h2><h2 lang-only="pt" lang="pt-BR">Sobre mim</h2>
-  <div class="grid">
-    <div class="card"><h3 lang-only="en">Studies</h3><h3 lang-only="pt" lang="pt-BR">Formação</h3><p lang-only="en">Telecommunication Engineering, UFC</p><p lang-only="pt" lang="pt-BR">Engenharia de Telecomunicações, UFC</p></div>
-    <div class="card"><h3 lang-only="en">Interests</h3><h3 lang-only="pt" lang="pt-BR">Interesses</h3><p lang-only="en">Chess, programming and games</p><p lang-only="pt" lang="pt-BR">Xadrez, programação e jogos</p></div>
+
+<section class="section wrap">
+  <header><h2 class="big" data-split><span lang-only="en">Portfolio</span><span lang-only="pt" lang="pt-BR">Portfólio</span><span lang-only="es" lang="es">Portafolio</span><span lang-only="ar" lang="ar">معرض الأعمال</span></h2></header>
+  <div class="bento">
+    <div class="s6" data-reveal><a class="tile project glass glow" data-tilt href="../timing/index.html">
+      <img class="art" src="../assets/timing-icon.png" alt=""><span class="go" aria-hidden="true">↗</span>
+      <p class="tag">Flutter · Supabase</p><h3>Timing</h3>
+      <p lang-only="en">Focus timer and study planner, with groups, progress charts and Google Calendar sync.</p><p lang-only="pt" lang="pt-BR">App de foco e estudos, com grupos, gráficos de progresso e sincronização com o Google Agenda.</p><p lang-only="es" lang="es">App de enfoque y estudios, con grupos, gráficos de progreso y sincronización con Google Calendar.</p><p lang-only="ar" lang="ar">تطبيق للتركيز والدراسة، مع مجموعات ومخططات للتقدم ومزامنة مع تقويم Google.</p>
+    </a></div>
+  </div>
+</section>
+
+<section class="section wrap" id="linkup">
+  <div class="showcase glass">
+    <div class="showcase-head">
+      <div>
+        <p class="tag" data-reveal><span lang-only="en">Collaboration · Flutter</span><span lang-only="pt" lang="pt-BR">Colaboração · Flutter</span><span lang-only="es" lang="es">Colaboración · Flutter</span><span lang-only="ar" lang="ar">مساهمة · Flutter</span></p>
+        <div class="app-title" data-reveal><img src="../assets/linkup-logo.png" alt="Linkup logo" width="84" height="84"><h2 class="big">Linkup</h2></div>
+        <p class="lead" data-reveal style="--d:1"><span lang-only="en">A mobile app to discover what is happening nearby, meet new people and create your own meetups.</span><span lang-only="pt" lang="pt-BR">App para descobrir o que acontece por perto, conhecer gente nova e criar os próprios encontros.</span><span lang-only="es" lang="es">App para descubrir lo que pasa cerca, conocer gente nueva y crear tus propios encuentros.</span><span lang-only="ar" lang="ar">تطبيق لاكتشاف ما يحدث بالقرب منك، والتعرف على أشخاص جدد، وتنظيم لقاءاتك الخاصة.</span></p>
+        <p class="notice" data-reveal style="--d:2"><span lang-only="en">Third-party product, with a contribution to a large part of its development.</span><span lang-only="pt" lang="pt-BR">Produto de terceiros, com participação em grande parte do desenvolvimento.</span><span lang-only="es" lang="es">Producto de terceros, con participación en gran parte de su desarrollo.</span><span lang-only="ar" lang="ar">منتج لجهة أخرى، مع المساهمة في جزء كبير من تطويره.</span></p>
+      </div>
+      <img class="banner" data-reveal style="--d:1" src="../assets/linkup-banner.jpg" alt="Linkup: do more, together" lang="en" width="512" height="250">
+    </div>
+  </div>
+</section>
+
+<section class="section wrap">
+  <header><h2 class="big" data-split><span lang-only="en">About me</span><span lang-only="pt" lang="pt-BR">Sobre mim</span><span lang-only="es" lang="es">Sobre mí</span><span lang-only="ar" lang="ar">عنّي</span></h2></header>
+  <div class="bento">
+    <article class="tile glass glow s4" data-reveal>
+      <div class="visual"><div class="waves" aria-hidden="true"><svg class="" viewBox="0 0 800 130" preserveAspectRatio="none"><path stroke="var(--a1)" d="M0 65 q25 -70 50 0 q25 70 50 0 q25 -70 50 0 q25 70 50 0 q25 -70 50 0 q25 70 50 0 q25 -70 50 0 q25 70 50 0 q25 -70 50 0 q25 70 50 0 q25 -70 50 0 q25 70 50 0 q25 -70 50 0 q25 70 50 0 q25 -70 50 0 q25 70 50 0"/></svg><svg class="slow" viewBox="0 0 800 130" preserveAspectRatio="none"><path stroke="var(--a2)" d="M0 65 q25 -44 50 0 q25 44 50 0 q25 -44 50 0 q25 44 50 0 q25 -44 50 0 q25 44 50 0 q25 -44 50 0 q25 44 50 0 q25 -44 50 0 q25 44 50 0 q25 -44 50 0 q25 44 50 0 q25 -44 50 0 q25 44 50 0 q25 -44 50 0 q25 44 50 0"/></svg></div></div>
+      <h3 lang-only="en">Studies</h3><h3 lang-only="pt" lang="pt-BR">Formação</h3><h3 lang-only="es" lang="es">Formación</h3><h3 lang-only="ar" lang="ar">الدراسة</h3>
+      <p lang-only="en">Telecommunication Engineering, UFC</p><p lang-only="pt" lang="pt-BR">Engenharia de Telecomunicações, UFC</p><p lang-only="es" lang="es">Ingeniería de Telecomunicaciones, UFC</p><p lang-only="ar" lang="ar">هندسة الاتصالات، UFC</p>
+    </article>
+    <article class="tile glass glow s2" data-reveal style="--d:1">
+      <div class="visual" style="text-align:center"><div class="radar" aria-hidden="true"></div><div class="clock" data-clock>--:--:--</div></div>
+      <h3 lang-only="en es pt">Fortaleza</h3><h3 lang-only="ar" lang="ar">فورتاليزا</h3>
+      <p lang-only="en">Ceará, Brazil. My local time.</p><p lang-only="pt" lang="pt-BR">Ceará, Brasil. Meu horário local.</p><p lang-only="es" lang="es">Ceará, Brasil. Mi hora local.</p><p lang-only="ar" lang="ar">سيارا، البرازيل. توقيتي المحلي.</p>
+    </article>
+    <article class="tile glass glow s6" data-reveal style="--d:1">
+      <div class="visual" style="justify-content:flex-start"><div class="dots" aria-hidden="true"><i></i><i></i><i></i></div><pre class="code" aria-hidden="true"></pre></div>
+      <h3 lang-only="en">Code</h3><h3 lang-only="pt" lang="pt-BR">Código</h3><h3 lang-only="es" lang="es">Código</h3><h3 lang-only="ar" lang="ar">البرمجة</h3>
+      <p lang-only="en">Flutter on the screen, Supabase behind it.</p><p lang-only="pt" lang="pt-BR">Flutter na tela, Supabase por trás.</p><p lang-only="es" lang="es">Flutter en la pantalla, Supabase por detrás.</p><p lang-only="ar" lang="ar">Flutter على الشاشة، وSupabase خلفها.</p>
+    </article>
   </div>
 </section>
 
 </main>
-<footer class="wrap">
-  <span>Moonstone · <a href="mailto:joaovictorjorgealmeidabenevide@gmail.com">joaovictorjorgealmeidabenevide@gmail.com</a></span>
-  <a href="../timing-legal/privacy-policy.html"><span lang-only="en">Privacy Policy</span><span lang-only="pt" lang="pt-BR">Política de Privacidade</span></a>
-  <a href="../timing-legal/terms-of-service.html"><span lang-only="en">Terms of Service</span><span lang-only="pt" lang="pt-BR">Termos de Serviço</span></a>
-  <a href="../timing-legal/delete-account.html"><span lang-only="en">Delete account</span><span lang-only="pt" lang="pt-BR">Excluir conta</span></a>
+<div class="wordmark" aria-hidden="true">moonstone</div>
+<footer>
+  <div class="wrap">
+    <span class="who">Moonstone · <a href="mailto:joaovictorjorgealmeidabenevide@gmail.com">joaovictorjorgealmeidabenevide@gmail.com</a></span>
+    <a href="../timing-legal/privacy-policy.html"><span lang-only="en">Privacy Policy</span><span lang-only="pt" lang="pt-BR">Política de Privacidade</span><span lang-only="es" lang="es">Política de Privacidad</span><span lang-only="ar" lang="ar">سياسة الخصوصية</span></a>
+    <a href="../timing-legal/terms-of-service.html"><span lang-only="en">Terms of Service</span><span lang-only="pt" lang="pt-BR">Termos de Serviço</span><span lang-only="es" lang="es">Términos del Servicio</span><span lang-only="ar" lang="ar">شروط الخدمة</span></a>
+    <a href="../timing-legal/delete-account.html"><span lang-only="en">Delete account</span><span lang-only="pt" lang="pt-BR">Excluir conta</span><span lang-only="es" lang="es">Eliminar cuenta</span><span lang-only="ar" lang="ar">حذف الحساب</span></a>
+  </div>
 </footer>
 </body>
 </html>
