@@ -1,10 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <defs>
-    <radialGradient id="g" cx="36%" cy="30%" r="75%">
+    <linearGradient id="s" x1="12" y1="4" x2="52" y2="62" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8aa6f5"/>
+      <stop offset="0.5" stop-color="#4c55bd"/>
+      <stop offset="1" stop-color="#221f66"/>
+    </linearGradient>
+    <linearGradient id="m" x1="14" y1="14" x2="40" y2="52" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="#ffffff"/>
-      <stop offset="0.45" stop-color="#b9d4ff"/>
-      <stop offset="1" stop-color="#4a5fc1"/>
-    </radialGradient>
+      <stop offset="1" stop-color="#a5e2ff"/>
+    </linearGradient>
   </defs>
-  <circle cx="32" cy="32" r="29" fill="url(#g)"/>
+  <path d="M32 3L57 17.5V46.5L32 61L7 46.5V17.5Z" fill="url(#s)" stroke="url(#s)" stroke-width="6" stroke-linejoin="round"/>
+  <path d="M32 0.5L32 17L7 17.5Z M32 17L32 0.5L57 17.5Z" fill="#fff" opacity="0.14"/>
+  <path d="M34 14A19 19 0 1 0 50.5 41A15 15 0 0 1 34 14Z" fill="url(#m)"/>
+  <path d="M44 17C44.8 21.700 46.300 23.200 51 24C46.300 24.800 44.8 26.300 44 31C43.200 26.300 41.700 24.800 37 24C41.700 23.200 43.200 21.700 44 17Z" fill="#fff"/>
 </svg>
