@@ -44,14 +44,16 @@
   function scrolling() {
     var statement = document.querySelector('.statement p');
     var layers = all('[data-depth]');
+    var bar = document.querySelector('.progress');
     var queued = false;
     function update() {
       queued = false;
       var max = root.scrollHeight - innerHeight;
-      root.style.setProperty('--scroll', max > 0 ? Math.min(1, scrollY / max) : 0);
+      // on the bar itself: on the root it restyles the whole page at every frame
+      if (bar) bar.style.setProperty('--scroll', max > 0 ? Math.min(1, scrollY / max) : 0);
       if (!still) {
         layers.forEach(function (el) {
-          el.style.marginTop = Math.min(scrollY, 1200) * Number(el.getAttribute('data-depth')) + 'px';
+          el.style.transform = 'translateY(' + Math.min(scrollY, 1200) * Number(el.getAttribute('data-depth')) + 'px)';
         });
       }
       if (!statement) return;
@@ -100,68 +102,34 @@
     });
   }
 
+  /* céu parado: só redesenha quando a janela ou o tema mudam */
   function stars() {
     var canvas = document.querySelector('.sky canvas');
     if (!canvas) return;
     var ctx = canvas.getContext('2d');
     var points = [];
-    var width = 0;
-    var height = 0;
-    function size() {
+    var count = Math.min(170, Math.round(innerWidth * innerHeight / 9000));
+    for (var i = 0; i < count; i++) {
+      points.push({ x: Math.random(), y: Math.random(), r: Math.random() * 1.3 + 0.3, a: Math.random() * 0.6 + 0.25 });
+    }
+    function draw() {
       var ratio = Math.min(devicePixelRatio || 1, 2);
-      width = canvas.clientWidth;
-      height = canvas.clientHeight;
+      var width = canvas.clientWidth;
+      var height = canvas.clientHeight;
       canvas.width = width * ratio;
       canvas.height = height * ratio;
       ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-      points = [];
-      var count = Math.min(170, Math.round(width * height / 9000));
-      for (var i = 0; i < count; i++) {
-        points.push({ x: Math.random() * width, y: Math.random() * height, r: Math.random() * 1.3 + 0.3, p: Math.random() * 6.28, v: Math.random() * 0.12 + 0.02 });
-      }
-    }
-    function draw(time) {
-      ctx.clearRect(0, 0, width, height);
       ctx.fillStyle = root.getAttribute('data-theme') === 'light' ? '#4456d6' : '#dfe6ff';
       points.forEach(function (s) {
-        var y = (s.y - time * s.v * 0.05 - scrollY * s.v) % height;
-        if (y < 0) y += height;
-        ctx.globalAlpha = 0.25 + 0.6 * Math.abs(Math.sin(time * 0.0007 + s.p));
+        ctx.globalAlpha = s.a;
         ctx.beginPath();
-        ctx.arc(s.x, y, s.r, 0, 6.29);
+        ctx.arc(s.x * width, s.y * height, s.r, 0, 6.29);
         ctx.fill();
       });
-      if (!still) requestAnimationFrame(draw);
     }
-    size();
-    addEventListener('resize', function () {
-      size();
-      if (still) draw(0);
-    });
-    addEventListener('themechange', function () { if (still) draw(0); });
-    if (still) draw(0); else requestAnimationFrame(draw);
-  }
-
-  /* a pedra da lua: o brilho segue o ponteiro, ou passeia sozinho */
-  function stone() {
-    var gem = document.querySelector('.stone');
-    if (!gem || still) return;
-    var until = 0;
-    function light(x, y) {
-      gem.style.setProperty('--lx', x + '%');
-      gem.style.setProperty('--ly', y + '%');
-    }
-    addEventListener('pointermove', function (event) {
-      var box = gem.getBoundingClientRect();
-      var clamp = function (v) { return Math.max(18, Math.min(82, v)); };
-      light(clamp(50 + (event.clientX - box.left - box.width / 2) / innerWidth * 90),
-        clamp(50 + (event.clientY - box.top - box.height / 2) / innerHeight * 90));
-      until = performance.now() + 2500;
-    }, { passive: true });
-    (function drift(time) {
-      if (!(time < until)) light(50 + Math.cos(time / 2600 || 0) * 20, 42 + Math.sin(time / 3400 || 0) * 18);
-      requestAnimationFrame(drift);
-    })(0);
+    addEventListener('resize', draw);
+    addEventListener('themechange', draw);
+    draw();
   }
 
   function timer() {
@@ -275,7 +243,6 @@
   document.addEventListener('DOMContentLoaded', function () {
     all('[data-split] > span').forEach(function (el) { splitWords(el, 'w'); });
     all('.statement [lang-only]').forEach(function (el) { splitWords(el, 's'); });
-    stone();
     heat();
     goals();
     timer();
