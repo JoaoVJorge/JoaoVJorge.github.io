@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="clock" x1="180" y1="180" x2="844" y2="844" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#399bff" />
+      <stop offset="1" stop-color="#0756ed" />
+    </linearGradient>
+    <linearGradient id="check" x1="390" y1="500" x2="806" y2="273" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#00b9d1" />
+      <stop offset="1" stop-color="#00da91" />
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" rx="224" fill="#fff" />
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M 713 190 A 380 380 0 1 0 874 398" stroke="url(#clock)" stroke-width="76" />
+  <path d="M 400 474 L 512 575 L 806 273" stroke="url(#check)" stroke-width="92" />
+  <g stroke="url(#clock)" stroke-width="30">
+    <path d="M 512 218 V 268" />
+    <path d="M 304 304 L 339 339" />
+    <path d="M 218 512 H 268" />
+    <path d="M 304 720 L 339 685" />
+    <path d="M 512 756 V 806" />
+    <path d="M 685 685 L 720 720" />
+    <path d="M 756 512 H 806" />
+  </g>
+  </g>
+</svg>
